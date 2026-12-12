@@ -1,0 +1,15 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed');
+class Hadir_model extends CI_Model {
+    public function all($table) { return $this->db->order_by('id','DESC')->get($table)->result(); }
+    public function find($table,$id) { return $this->db->get_where($table,['id'=>(int)$id])->row(); }
+    public function classes() { return $this->db->order_by('name')->get('classes')->result(); }
+    public function students() { return $this->db->select('students.*, classes.name AS class_name, users.username')->from('students')->join('classes','classes.id=students.class_id')->join('users','users.id=students.user_id')->order_by('students.name')->get()->result(); }
+    public function sessions() { return $this->db->select('sessions.*, classes.name AS class_name, users.name AS teacher_name')->from('sessions')->join('classes','classes.id=sessions.class_id')->join('users','users.id=sessions.teacher_user_id','left')->order_by('sessions.id','DESC')->get()->result(); }
+    public function records() { return $this->db->select('attendance.*, students.name AS student_name, classes.name AS class_name, sessions.title AS session_title, sessions.meeting_date')->from('attendance')->join('students','students.id=attendance.student_id')->join('sessions','sessions.id=attendance.session_id')->join('classes','classes.id=sessions.class_id')->order_by('attendance.id','DESC')->get()->result(); }
+    public function save($table,$data,$id=null) { if ($id) return $this->db->where('id',(int)$id)->update($table,$data); return $this->db->insert($table,$data); }
+    public function remove($table,$id) { return $this->db->where('id',(int)$id)->delete($table); }
+    public function teaching($teacher=null) { $this->db->select('class_teaching.*, classes.name AS class_name, users.name AS teacher_name')->from('class_teaching')->join('classes','classes.id=class_teaching.class_id')->join('users','users.id=class_teaching.teacher_user_id'); if($teacher!==null) $this->db->where('class_teaching.teacher_user_id',(int)$teacher); return $this->db->order_by('classes.name')->order_by('subject')->get()->result(); }
+    public function student_for_user($id) { return $this->db->get_where('students',['user_id'=>(int)$id])->row(); }
+    public function student_detail($id) { return $this->db->select('students.*,classes.name AS class_name,users.username,student_profiles.bio,student_profiles.avatar_filename,student_profiles.updated_at,user_activity.last_seen')->from('students')->join('classes','classes.id=students.class_id')->join('users','users.id=students.user_id')->join('student_profiles','student_profiles.student_id=students.id','left')->join('user_activity','user_activity.user_id=users.id','left')->where('students.id',(int)$id)->get()->row(); }
+    public function live_students() { return $this->db->select('students.id, students.name, classes.name AS class_name, users.username, user_activity.last_seen')->from('students')->join('classes','classes.id=students.class_id')->join('users','users.id=students.user_id')->join('user_activity','user_activity.user_id=users.id','left')->order_by('students.name')->get()->result(); }
+}

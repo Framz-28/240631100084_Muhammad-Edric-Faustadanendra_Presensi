@@ -1,0 +1,9 @@
+# Jangan unggah foto pengguna atau kredensial lokal.
+application/private_media/avatars/*
+!application/private_media/avatars/index.html
+application/logs/log-*.php
+
+application/private_media/AKUN_CONTOH_RAHASIA.txt
+# Konfigurasi lokal dapat memuat password/kunci. Contoh aman disertakan.
+application/config/database.php
+application/config/config.php

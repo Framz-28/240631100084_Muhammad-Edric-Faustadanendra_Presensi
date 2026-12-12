@@ -1,9 +1,9 @@
 # Dokumentasi proyek HADIR
 
-**Nama:** isi sendiri  
-**NIM:** isi sendiri  
+**Nama:** Muhammad Edric Faustadanendra 
+**NIM:** 24063110004  
 **Mata kuliah:** Pemrograman CMS  
-**Video demonstrasi (jika diminta):** isi tautan sendiri
+
 
 HADIR = **Halaman Absensi Digital Interaktif dan Responsif**. Proyek contoh memakai nama MA Al Hidayah, Termas, Baron, Nganjuk. Seluruh identitas guru dan siswa serta pembagian mengajar dalam paket adalah **data fiktif**, bukan data resmi.
 
@@ -66,9 +66,5 @@ Gambar dari lingkungan uji dengan data fiktif. Ambil screenshot sendiri untuk bu
 ![Daftar siswa](dokumentasi/siswa.png)
 ![Tampilan HP](dokumentasi/hp.png)
 
-## Tahap 5 — Pengumpulan dan demonstrasi
-
-1. Isi nama dan NIM, buat screenshot dari aplikasi yang benar-benar kamu uji, dan jika diminta tambahkan tautan video.
-2. Jelaskan masalah, peran, struktur tabel dan MVC; tunjukkan CRUD serta scan dalam 3–5 menit atau sesuai arahan dosen.
-3. Ikuti langkah GitHub dan keamanan data pada `README.md`. Nama repository/berkas ikuti format `NIM_Nama_TemaProyek` yang ditetapkan dosen, dan kirim tautan melalui LMS.
-4. Tulis serta jelaskan bantuan AI dan sumber yang dipakai. Rancangan, kode, dokumentasi, dan gambar awal proyek ini dibantu Notion AI/generasi gambar AI; daftar pustaka ada di README. Pahami dan uji pekerjaanmu sendiri sebelum mengumpulkan.
+Rancangan, kode, dokumentasi, dan gambar awal proyek ini dibantu Notion AI
+Daftar pustaka ada di README. 

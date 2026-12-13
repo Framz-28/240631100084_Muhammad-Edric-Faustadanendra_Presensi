@@ -25,32 +25,8 @@ Ada 18 kelas: kelas 10–12, masing-masing MIPA 1–3 dan IPS 1–3. Tiap kelas 
 - Untuk kamera HP melalui internet: **cloudflared** dan internet. Kalau cloudflared sudah berhasil kamu pakai, tidak perlu download ulang.
 - **PowerShell** biasanya sudah tersedia di Windows/Lenovo. Tidak perlu download PowerShell.
 
-## 3. Jika sudah ada aplikasi HADIR lama: backup dulu
 
-> Jangan hapus folder atau database lama. Menggabungkan folder akan mengganti file yang namanya sama. Langkah backup ini penting, terutama jika kamu sudah mencoba scan dan punya data yang ingin disimpan.
-
-1. Di File Explorer, buka `C:\xampp\htdocs\`. Salin folder `hadir` lama ke Desktop. Beri nama misalnya `backup_hadir_lama`.
-2. Jalankan XAMPP Control Panel, klik **Start** pada Apache dan MySQL.
-3. Buka `http://localhost/phpmyadmin`. Klik database **`hadir_db`** di kiri → **Export / Ekspor** → **Quick / Cepat** → format **SQL** → **Go / Kirim**. Simpan hasilnya di tempat aman. Backup ini bukan file SQL yang perlu kamu impor sekarang.
-4. Kalau database yang kamu pakai ternyata **bukan `hadir_db`**, berhenti dan minta bantuan dulu. `HADIR.sql` memang berisi `USE hadir_db`, sehingga tidak mengikuti nama database lain yang dipilih di phpMyAdmin.
-
-## 4. Salin folder lengkap
-
-1. Klik kanan ZIP yang diunduh → **Extract All / Ekstrak Semua**.
-2. Di XAMPP, hentikan **Apache** sementara.
-3. Salin folder `hadir` hasil ekstrak ke `C:\xampp\htdocs\`.
-4. Jika ditanya Windows, pilih **gabungkan folder** dan **ganti file yang namanya sama**. Jangan menghapus folder lama lebih dulu, agar file tambahan seperti foto lama tetap ada.
-5. Pastikan ada file `C:\xampp\htdocs\hadir\index.php`. Jangan sampai menjadi `hadir\hadir\index.php`.
-6. **Jika kamu memakai aplikasi lama:** dari folder backup, salin kedua file di bawah ke `C:\xampp\htdocs\hadir\application\config\` dan pilih ganti. Ini menjaga pengaturan dan kunci aplikasi lamamu.
-
-```text
-backup_hadir_lama\application\config\config.php
-backup_hadir_lama\application\config\database.php
-```
-
-Jika sebelumnya kamu mengubah pengaturan secara khusus dan aplikasi/tunnel gagal sesudah pembaruan, minta bantuan. Jangan kirim isi file yang memuat kata sandi atau kunci.
-
-## 5. Impor satu SQL
+## 3. Impor satu SQL
 
 1. Hidupkan lagi **Apache** dan **MySQL** pada XAMPP.
 2. Buka `http://localhost/phpmyadmin`.
@@ -66,7 +42,7 @@ C:\xampp\htdocs\hadir\HADIR.sql
 
 Untuk instalasi baru, pengaturan bawaan adalah MySQL `localhost`, username `root`, password kosong, database `hadir_db`. Jika XAMPP milikmu berbeda, pengaturan lokal ada di `application/config/database.php`. Jangan mempublikasikan password database.
 
-## 6. Buka dan masuk
+## 4. Buka dan masuk
 
 1. Di laptop buka `http://localhost/hadir/index.php/app/login`.
 2. Pada layar sambutan, klik **Mulai**. Pilih **Administrator**, **Guru**, atau **Siswa** di jendela tengah. Kamu juga bisa mengganti pilihan dengan tombol **Pilih** pada formulir.
@@ -82,7 +58,7 @@ C:\xampp\htdocs\hadir\application\private_media\AKUN_CONTOH_RAHASIA.txt
 
 **Penting:** file akun contoh dan password lama yang sudah pernah dibagikan bukan rahasia lagi. Untuk demo internet, ganti password akun yang aktif dan akun lama yang masih bisa digunakan; jangan gunakan data/foto pribadi. Tutup tunnel segera setelah selesai. Ini aplikasi tugas, bukan sistem produksi.
 
-## 7. Apa saja yang bisa dilakukan?
+## 5. Apa saja yang bisa dilakukan?
 
 - **Administrator:** ringkasan, melihat daftar/profil guru dan siswa, memantau aktivitas akun, data kelas, pembagian mengajar, sesi dan presensi, serta mengedit profilnya sendiri. Daftar aktivitas diperbarui sekitar 10 detik.
 - **Guru:** mengelola kelas, siswa, sesi dan presensi; membuat QR; melihat pembagian mengajar dan mengedit profil/foto sendiri.
@@ -93,14 +69,14 @@ C:\xampp\htdocs\hadir\application\private_media\AKUN_CONTOH_RAHASIA.txt
 - Tombol `?` adalah **panduan berbasis jawaban yang sudah disiapkan**, bukan chatbot AI generatif dan tidak butuh API key.
 - QR berganti sekitar 15 detik. QR tidak dapat menjamin siswa tidak bolos, tidak bisa mencegah foto/screenshot saat kode masih aktif, dan tidak mencegah titip absen.
 
-### Alur scan contoh
+### 6. Alur scan contoh
 
 1. Guru memilih **Sesi & QR** → **Buat sesi** → pilih salah satu kelas, misalnya `10 MIPA 1` → isi mata pelajaran, guru, dan tanggal → simpan.
 2. Cari sesi tersebut → klik **Buka & tampilkan QR** dan biarkan tampil di laptop.
 3. Di HP, masuk sebagai siswa **dari kelas yang sama** → **Scan presensi** → **Mulai kamera** → izinkan kamera → arahkan ke QR terbaru di laptop.
 4. Guru atau administrator memeriksa **Data presensi**. Tutup sesi setelah selesai. Jika kamera tidak dapat dipakai, guru bisa memasukkan catatan presensi secara manual.
 
-## 8. Menjalankan scan di HP: PowerShell dan HTTPS
+## 7. Menjalankan scan di HP: PowerShell dan HTTPS
 
 HP biasanya membutuhkan halaman **HTTPS** untuk menggunakan kamera. `localhost` di HP bukan laptop. Cara demo berikut menggunakan Cloudflare Quick Tunnel, layanan pihak ketiga yang butuh internet dan bisa mengalami gangguan. Jangan gunakan untuk produksi.
 
@@ -140,7 +116,7 @@ Alamat tunnel membuka aplikasi demo ke internet bagi siapa saja yang tahu alamat
 
 
 
-## 9. Jika ada masalah
+## 8. Jika ada masalah
 
 - **Database gagal:** pastikan MySQL hidup, `HADIR.sql` diimpor tanpa error, dan nama database `hadir_db`. Jangan menghapus database tanpa backup.
 - **Salah username/password:** pilih peran yang benar. Periksa file akun contoh; akun lama tetap memakai password lama. Jika akun baru bentrok dengan username/NIS lama, SQL melewatinya.

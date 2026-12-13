@@ -69,14 +69,14 @@ C:\xampp\htdocs\hadir\application\private_media\AKUN_CONTOH_RAHASIA.txt
 - Tombol `?` adalah **panduan berbasis jawaban yang sudah disiapkan**, bukan chatbot AI generatif dan tidak butuh API key.
 - QR berganti sekitar 15 detik. QR tidak dapat menjamin siswa tidak bolos, tidak bisa mencegah foto/screenshot saat kode masih aktif, dan tidak mencegah titip absen.
 
-### 6. Alur scan contoh
+### Alur scan contoh
 
 1. Guru memilih **Sesi & QR** → **Buat sesi** → pilih salah satu kelas, misalnya `10 MIPA 1` → isi mata pelajaran, guru, dan tanggal → simpan.
 2. Cari sesi tersebut → klik **Buka & tampilkan QR** dan biarkan tampil di laptop.
 3. Di HP, masuk sebagai siswa **dari kelas yang sama** → **Scan presensi** → **Mulai kamera** → izinkan kamera → arahkan ke QR terbaru di laptop.
 4. Guru atau administrator memeriksa **Data presensi**. Tutup sesi setelah selesai. Jika kamera tidak dapat dipakai, guru bisa memasukkan catatan presensi secara manual.
 
-## 7. Menjalankan scan di HP: PowerShell dan HTTPS
+## 6. Menjalankan scan di HP: PowerShell dan HTTPS
 
 HP biasanya membutuhkan halaman **HTTPS** untuk menggunakan kamera. `localhost` di HP bukan laptop. Cara demo berikut menggunakan Cloudflare Quick Tunnel, layanan pihak ketiga yang butuh internet dan bisa mengalami gangguan. Jangan gunakan untuk produksi.
 
@@ -116,7 +116,7 @@ Alamat tunnel membuka aplikasi demo ke internet bagi siapa saja yang tahu alamat
 
 
 
-## 8. Jika ada masalah
+## 7. Jika ada masalah
 
 - **Database gagal:** pastikan MySQL hidup, `HADIR.sql` diimpor tanpa error, dan nama database `hadir_db`. Jangan menghapus database tanpa backup.
 - **Salah username/password:** pilih peran yang benar. Periksa file akun contoh; akun lama tetap memakai password lama. Jika akun baru bentrok dengan username/NIS lama, SQL melewatinya.
